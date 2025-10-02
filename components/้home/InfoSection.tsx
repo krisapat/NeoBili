@@ -1,15 +1,6 @@
 "use client";
 
 import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, BarChart3 } from "lucide-react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 import AnimatedText from "../animation/AnimatedText";
 import { RiskAndStatsWithRefs } from "./RiskAndStats";
 

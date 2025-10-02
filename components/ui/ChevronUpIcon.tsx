@@ -30,18 +30,24 @@ const ChevronUpIcon = forwardRef<ChevronUpIconHandle, ChevronUpIconProps>(
 		});
 
 		const handleEnter = useCallback(
-			(e?: React.MouseEvent<HTMLDivElement>) => {
+			(e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
 				if (reduced) return;
-				if (!isControlled.current) controls.start("animate");
-				else onMouseEnter?.(e as any);
+				if (!isControlled.current) {
+					controls.start("animate");
+				} else {
+					onMouseEnter?.(e);
+				}
 			},
 			[controls, reduced, onMouseEnter],
 		);
 
 		const handleLeave = useCallback(
-			(e?: React.MouseEvent<HTMLDivElement>) => {
-				if (!isControlled.current) controls.start("normal");
-				else onMouseLeave?.(e as any);
+			(e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+				if (!isControlled.current) {
+					controls.start("normal");
+				} else {
+					onMouseLeave?.(e);
+				}
 			},
 			[controls, onMouseLeave],
 		);
