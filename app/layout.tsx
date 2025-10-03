@@ -16,7 +16,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className="scrollbar-none">
         <body>
           <Providers>
-            <main className="pt-15 kanitFont">
+            <main className="pt-15 kanitFont ">
               {children}
             </main>
           </Providers>

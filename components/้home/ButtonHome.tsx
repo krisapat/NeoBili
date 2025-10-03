@@ -15,9 +15,9 @@ export default function LinkButton({ className }: { className: string }) {
                 onMouseEnter={() => chevronRef.current?.startAnimation()}
                 onMouseLeave={() => chevronRef.current?.stopAnimation()}
             >
-                <Link href={"/ai"} className="flex items-center">
+                <Link href={"/ai"} className="flex justify-center items-center">
                     <ChevronUpIcon ref={chevronRef} />
-                    <span className="ml-1">เริ่มทดสอบ</span>
+                    <span className="-ml-1" >เริ่มทดสอบ</span>
                 </Link>
             </Button>
         </>
