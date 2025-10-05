@@ -49,8 +49,6 @@ export default function Home() {
             <ul className="list-disc pl-5 space-y-2 text-gray-600">
               <li>สายตาปกติ (Normal)</li>
               <li>เบาหวานขึ้นตา (Diabetic Retinopathy)</li>
-              <li>ต้อหิน (Glaucoma)</li>
-              <li>ต้อกระจก (Cataract)</li>
               <li>สายตาสั้นทางพยาธิวิทยา (Pathologic Myopia)</li>
             </ul>
           </Card>

@@ -6,26 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { predictImage } from "@/actions/actions";
-import { Eye, Activity, AlertTriangle, Droplets, Stethoscope, ScanFace } from "lucide-react"; // ไอคอนจาก lucide-react
-
-// 🔹 Type ของผลลัพธ์
-type Prediction = {
-  class: string;
-  confidence: number;
-};
-
-// 🔹 แผนที่ชื่อโรค + ไอคอน + สี
-const classInfo: Record<
-  string,
-  { label: string; icon: React.ReactElement; color: string }
-> = {
-  N: { label: "ปกติ (Normal)", icon: <Eye className="text-blue-500" />, color: "bg-blue-500" },
-  G: { label: "ต้อหิน (Glaucoma)", icon: <Activity className="text-green-500" />, color: "bg-green-500" },
-  C: { label: "ต้อกระจก (Cataract)", icon: <AlertTriangle className="text-yellow-500" />, color: "bg-yellow-500" },
-  M: { label: "จุดภาพเสื่อม (Macular Degeneration)", icon: <Droplets className="text-purple-500" />, color: "bg-purple-500" },
-  D: { label: "เบาหวานขึ้นตา (Diabetic Retinopathy)", icon: <Stethoscope className="text-red-500" />, color: "bg-red-500" },
-  person: { label: "กุคนมึงเอ๋อปะเนี่ย", icon: <ScanFace className="text-red-500" />, color: "bg-red-500" },
-};
+import { Eye, HeartPulse } from "lucide-react";
+import { toast } from "sonner";
+import { classInfo, diseaseDetails } from "@/utils/data";
+import WarningInfo from "@/components/้home/WarningInfo";
+import { Prediction } from "@/utils/type";
+import SymptomCheck from "@/components/ai/SymptomCheck";
 
 export default function AiPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -43,7 +29,7 @@ export default function AiPage() {
 
   const handlePredict = async () => {
     if (!selectedFile) {
-      alert("กรุณาเลือกรูปภาพก่อน");
+      toast.warning("กรุณาเลือกรูปภาพก่อน");
       return;
     }
     setLoading(true);
@@ -55,20 +41,25 @@ export default function AiPage() {
           (a: Prediction, b: Prediction) => b.confidence - a.confidence
         );
         setPredictions(sorted);
+        toast.success("ประมวลผลสำเร็จ 🎉");
       } else if (data?.class) {
         setPredictions([{ class: data.class, confidence: data.confidence ?? 0 }]);
+        toast.success("ประมวลผลสำเร็จ 🎉");
       } else {
-        alert("ไม่พบผลการทำนายจาก API");
+        toast.error("ไม่พบผลการทำนายจาก API");
         console.warn("Raw data:", data);
       }
-
     } catch (err) {
-      alert("เกิดข้อผิดพลาดระหว่างประมวลผล");
+      toast.error("เกิดข้อผิดพลาดระหว่างประมวลผล");
       console.error(err);
     } finally {
       setLoading(false);
     }
   };
+  const diseaseCandidate = predictions?.find(
+    p => p.class === "D" || p.class === "M"
+  )?.class as "D" | "M" | undefined;
+
   return (
     <div className="min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-50 to-white py-10 px-4">
       <Card className="w-full max-w-4xl shadow-xl border border-blue-100 rounded-2xl">
@@ -148,6 +139,42 @@ export default function AiPage() {
                   </div>
                 );
               })}
+
+              {/* 🔹 ข้อมูลเพิ่มเติมตามโรค */}
+              {diseaseDetails[predictions[0].class] && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="mt-6 bg-blue-50 border border-blue-100 rounded-2xl p-5 shadow-inner"
+                >
+                  <h4 className="text-xl font-bold text-blue-700 mb-3 flex items-center gap-2">
+                    <HeartPulse className="text-blue-600" />{" "}
+                    {diseaseDetails[predictions[0].class].title}
+                  </h4>
+                  <div className="space-y-3">
+                    {diseaseDetails[predictions[0].class].sections.map((s, idx) => (
+                      <div key={idx}>
+                        <p className="font-semibold text-gray-700">{s.heading}</p>
+                        <p className="text-sm text-gray-600 leading-relaxed">{s.content}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+
+              {/* 🔹 เช็คอาการเบื้องต้น */}
+              <SymptomCheck
+                initialDisease={diseaseCandidate}                  // ถ้า AI เดาเป็น D/M จะเปิดชุดนั้นให้ก่อน
+                onSuggest={(suggest) => {
+                  // ถ้าผู้ใช้เช็คอาการ >= 2 ข้อ เรา “แนะให้ override” ผลลัพธ์ได้
+                  // ตัวอย่าง: setFinalLabel(suggest ?? predictions?.[0]?.class ?? "N");
+                  console.log("User symptom suggests:", suggest);
+                }}
+              />
+
+              {/* 🔹 คำเตือน */}
+              <WarningInfo />
             </div>
           )}
         </CardContent>

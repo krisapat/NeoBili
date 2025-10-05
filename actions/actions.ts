@@ -1,58 +1,25 @@
 "use server";
 
-export async function predictImage(file: File): Promise<any> {
+export const predictImage = async (file: File) => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  // ✅ เปลี่ยน URL ให้ตรงกับ Flask ที่คุณรันจริง
+  const endpoint = "https://g10tuesa.consolutechcloud.com/backend/predict";
+
   try {
-    const arrayBuffer = await file.arrayBuffer();
-    const base64 = Buffer.from(arrayBuffer).toString("base64");
+    const res = await fetch(endpoint, {
+      method: "POST",
+      body: formData,
+    });
 
-    const response = await fetch(
-      "https://serverless.roboflow.com/infer/workflows/eyeai-q6il8/detect-and-classify",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          api_key: "xUkgQFJg6pTxvW2hijaV",
-          use_cache: true,
-          inputs: {
-            image: { type: "base64", value: base64 },
-          },
-        }),
-      }
-    );
-
-    const result = await response.json();
-    const output = result?.outputs?.[0];
-
-    // ✅ ดึง detection ผลลัพธ์
-    const detections = output?.detection_predictions?.predictions || [];
-
-    // ✅ กรณีตรวจจับ "person" หรือไม่ใช่ดวงตา
-    const hasPerson = detections.some((d: any) => d.class === "person");
-    if (hasPerson) {
-      return {
-        class: "person",
-        confidence: detections[0].confidence ?? 0,
-        allPredictions: [{ class: "person", confidence: detections[0].confidence ?? 0 }],
-      };
-    }
-
-    // ✅ ถ้ามีผลการจำแนก (กรณีเป็นดวงตา)
-    const clsPreds = output?.classification_predictions?.[0]?.predictions?.predictions || [];
-    if (clsPreds.length > 0) {
-      const best = clsPreds.reduce((a: any, b: any) =>
-        (a.confidence || 0) > (b.confidence || 0) ? a : b
-      );
-      return {
-        class: best.class,
-        confidence: best.confidence,
-        allPredictions: clsPreds,
-      };
-    }
-
-    // ❌ ไม่เจออะไรเลย
-    return { error: "No eye detected or classification failed", raw: result };
+    if (!res.ok) throw new Error("API Error: " + res.status);
+    const data = await res.json();
+    return data;
   } catch (err) {
-    console.error("❌ Error in predictImage:", err);
-    return { error: String(err) };
+    console.error("Error in predictImage:", err);
+    throw err;
   }
-}
+};
+
+

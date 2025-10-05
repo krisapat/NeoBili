@@ -1,6 +1,7 @@
 import { Darkmode } from "@/components/darkmode/darkmode"
 import { ThemeProvider } from "@/components/darkmode/theme-provider"
 import NavbarWrapper from "@/components/nav/NavbarWrapper"
+import { Toaster } from "sonner"
 
 const Providers = ({ children }: { children: React.ReactNode }) => {
     return (
@@ -13,8 +14,8 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
             >
                 <NavbarWrapper />
 
-                    {children}
-
+                {children}
+                <Toaster richColors position="top-center" />
                 <Darkmode />
             </ThemeProvider>
         </>

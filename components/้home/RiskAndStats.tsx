@@ -56,58 +56,29 @@ export function EyeRiskAndStatsWithRefs() {
             </div>
           ))}
 
-          <CardDescription className="text-sm pt-3 border-t text-gray-500">
-            * ข้อมูลอ้างอิง: <br />
-            -{" "}
-            <a
-              href={references[1]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              WHO – Blindness and visual impairment statistics
-            </a>
-            <br />
-            -{" "}
-            <a
-              href={references[2]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              American Academy of Ophthalmology – Glaucoma
-            </a>
-            <br />
-            -{" "}
-            <a
-              href={references[3]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              American Academy of Ophthalmology – Cataracts
-            </a>
-            <br />
-            -{" "}
-            <a
-              href={references[4]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              National Eye Institute – Diabetic Retinopathy
-            </a>
-            <br />
-            -{" "}
-            <a
-              href={references[5]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              National Eye Institute – Pathologic Myopia
-            </a>
+          <CardDescription className="text-sm pt-3 border-t text-gray-500 space-y-1">
+            * ข้อมูลอ้างอิง:
+            <ul className="list-disc pl-5 space-y-1">
+              {Object.entries(references).map(([key, url]) => (
+                <li key={key}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                  >
+                    {key === "1" && "WHO – Blindness and Visual Impairment Statistics"}
+                    {key === "4" && "National Eye Institute – Diabetic Retinopathy"}
+                    {key === "5" && "National Eye Institute – Pathologic Myopia"}
+                    {key === "6" && "WHO – World Report on Vision (2019)"}
+                    {key === "7" &&
+                      "NCBI – Global Prevalence of Myopia and High Myopia (Holden et al., 2016)"}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </CardDescription>
+
         </CardContent>
       </Card>
     </div>
