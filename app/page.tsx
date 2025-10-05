@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import LinkButton from "@/components/้home/ButtonHome";
 import { EyeRiskAndStatsWithRefs } from "@/components/้home/RiskAndStats";
+import { diseases } from "@/utils/data";
 import Link from "next/link";
 
 export default function Home() {
@@ -17,15 +18,11 @@ export default function Home() {
           <div className="w-80 h-80 absolute bottom-[-10rem] right-[-10rem] bg-primary rounded-full blur-3xl opacity-30" />
         </div>
         <TypingHeader
-          className="text-4xl md:text-4xl lg:text-6xl text-center text-primary font-bold mb-1"
+          className="text-4xl md:text-5xl lg:text-6xl text-center text-primary font-extrabold mb-4"
           words={[
-            'ตรวจหาดวงตาหาโรคเบาหวานขึ้นตา',
-            'ตรวจหาดวงตาหาโรคต้อหิน',
-            'ตรวจหาดวงตาหาโรคต้อกระจก',
-            'ตรวจหาดวงตาหาโรคจอประสาทตาเสื่อมตามวัย',
-            'ตรวจหาดวงตาหาโรคความดันโลหิตสูงในตา',
-            'ตรวจหาดวงตาหาโรคสายตาสั้นทางพยาธิวิทยา',
-            'ตรวจหาดวงตาหาโรคโรคอื่น ๆ',
+            'ระบบวิเคราะห์ความเสี่ยงโรคดวงตาด้วย AI',
+            'ดูแลดวงตาคุณก่อนสายเกินไป 👁️',
+            'ตรวจสุขภาพตาอย่างง่ายด้วยเทคโนโลยีอัจฉริยะ',
           ]}
         />
         <AnimatedText
@@ -54,10 +51,7 @@ export default function Home() {
               <li>เบาหวานขึ้นตา (Diabetic Retinopathy)</li>
               <li>ต้อหิน (Glaucoma)</li>
               <li>ต้อกระจก (Cataract)</li>
-              <li>จอประสาทตาเสื่อมตามวัย (AMD)</li>
-              <li>ความดันโลหิตสูงในตา (Hypertensive Retinopathy)</li>
               <li>สายตาสั้นทางพยาธิวิทยา (Pathologic Myopia)</li>
-              <li>โรค/ความผิดปกติอื่น ๆ (Other Eye Disorders)</li>
             </ul>
           </Card>
         </FadeUpWhenVisible>
@@ -69,76 +63,15 @@ export default function Home() {
           text="ข้อมูลเกี่ยวกับโรคต่างๆ"
           className="text-xl md:text-2xl text-center text-foreground font-bold mb-2"
         />
-        <div className="grid md:grid-cols-2 gap-4 mt-4 w-full max-w-4xl">
-          {/* เบาหวานขึ้นตา */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">เบาหวานขึ้นตา (Diabetic Retinopathy)</h2>
-              <p className="text-gray-600">
-                เกิดจากเบาหวานควบคุมไม่ดี ทำให้หลอดเลือดจอประสาทตาเสื่อม อาการเช่น มองไม่ชัด เห็นจุดดำลอย
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* ต้อหิน */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">ต้อหิน (Glaucoma)</h2>
-              <p className="text-gray-600">
-                โรคเงียบที่ความดันลูกตาสูงทำลายเส้นประสาทตา สูญเสียการมองเห็นด้านข้างอย่างช้า ๆ
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* ต้อกระจก */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">ต้อกระจก (Cataract)</h2>
-              <p className="text-gray-600">
-                เลนส์ตาขุ่นทำให้ตามัว เห็นแสงฟุ้งและสีซีดลง มักพบในผู้สูงอายุ
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* จอประสาทตาเสื่อมตามวัย */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">จอประสาทตาเสื่อมตามวัย (AMD)</h2>
-              <p className="text-gray-600">
-                จุดรับภาพกลางเสื่อม ทำให้การมองเห็นตรงกลางภาพบิดเบี้ยวหรือมัว พบในผู้สูงอายุ
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* ความดันโลหิตสูงในตา */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">ความดันโลหิตสูงในตา</h2>
-              <p className="text-gray-600">
-                ความดันโลหิตสูงเรื้อรังส่งผลต่อหลอดเลือดตา ทำให้จอประสาทตาเสียหายและตามัว
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* สายตาสั้นทางพยาธิวิทยา */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">สายตาสั้นทางพยาธิวิทยา (Pathologic Myopia)</h2>
-              <p className="text-gray-600">
-                ลูกตายืดมากผิดปกติ ทำให้จอประสาทตาบางลงและเสี่ยงหลุดลอก ตามัวและมีจุดบอด
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
-
-          {/* โรคตาอื่น ๆ */}
-          <FadeUpWhenVisible>
-            <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-              <h2 className="text-xl font-semibold mb-3">โรคตาอื่น ๆ</h2>
-              <p className="text-gray-600">
-                รวมถึงตาแห้ง เยื่อบุตาอักเสบ จอประสาทตาหลุดลอก และโรคติดเชื้อต่าง ๆ
-              </p>
-            </Card>
-          </FadeUpWhenVisible>
+        <div className="grid md:grid-cols-2 gap-4 mt-4 w-full max-w-5xl">
+          {diseases.map(({ key, title, description }) => (
+            <FadeUpWhenVisible key={key}>
+              <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
+                <h2 className="text-xl font-semibold mb-3">{title}</h2>
+                <p className="text-gray-600 leading-relaxed">{description}</p>
+              </Card>
+            </FadeUpWhenVisible>
+          ))}
         </div>
         <AnimatedText
           text="ข้อมูลเพิ่มเติม"

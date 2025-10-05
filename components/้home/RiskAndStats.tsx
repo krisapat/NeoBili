@@ -8,56 +8,16 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { references, statistics, warningSymptoms } from "@/utils/data";
 import { AlertTriangle, BarChart3 } from "lucide-react";
 
-interface StatItem {
-  label: string;
-  value: number; // เปอร์เซ็นต์
-  description?: string;
-}
 
-// ==== อาการที่ควรระวัง ====
-const warningSymptoms = [
-  "การมองเห็นแคบลง เหมือนมองผ่านท่อ (ลักษณะต้อหิน)",
-  "เห็นจุดดำหรือแสงวาบผิดปกติ (เสี่ยงจอประสาทตาหลุดลอก/เบาหวานขึ้นตา)",
-  "มองเห็นตรงกลางภาพบิดเบี้ยว (AMD)",
-  "ตามัวลงเรื่อย ๆ แม้ใส่แว่น (ต้อกระจก)",
-  "เจ็บตาเฉียบพลัน ตาแดง ตาพร่ามัว (ต้อหินมุมปิดฉุกเฉิน)",
-  "การมองเห็นลดลงอย่างรวดเร็วในไม่กี่วัน",
-];
+// ==== อาการที่ควรระวัง (เฉพาะ 4 โรค) ====
 
-// ==== ข้อมูลสถิติ (ตัวอย่าง: ต้อหิน / AMD) ====
-const statistics: StatItem[] = [
-  {
-    label: "จำนวนผู้ป่วยต้อหินทั่วโลก",
-    value: 76,
-    description:
-      "องค์การอนามัยโลก (WHO) ระบุว่ามีผู้ป่วยต้อหินมากกว่า 76 ล้านคนทั่วโลก (ปี 2020)",
-  },
-  {
-    label: "AMD พบในผู้สูงอายุ > 60 ปี",
-    value: 25,
-    description:
-      "ประมาณ 1 ใน 4 ของผู้ที่อายุมากกว่า 60 ปี มีภาวะจอประสาทตาเสื่อมตามวัย",
-  },
-  {
-    label: "ต้อกระจกเป็นสาเหตุหลักของการตาบอด",
-    value: 51,
-    description:
-      "ต้อกระจกเป็นสาเหตุของการตาบอดราว 51% ของผู้ป่วยตาบอดทั่วโลก (WHO)",
-  },
-];
-
-const references = {
-  1: "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
-  2: "https://www.aao.org/eye-health/diseases/glaucoma",
-  3: "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/age-related-macular-degeneration",
-  4: "https://www.aao.org/eye-health/diseases/cataracts",
-};
 
 export function EyeRiskAndStatsWithRefs() {
   return (
-    <div className="grid md:grid-cols-2 gap-6 w-full max-w-4xl">
+    <div className="grid md:grid-cols-2 gap-6 w-full max-w-5xl">
       {/* อาการที่ควรระวัง */}
       <Card className="shadow-md transition-all hover:shadow-lg border-2 hover:border-primary">
         <CardHeader className="flex items-center gap-2">
@@ -71,12 +31,12 @@ export function EyeRiskAndStatsWithRefs() {
             ))}
           </ul>
           <p className="mt-3 text-xs text-gray-500">
-            * หากพบอาการเหล่านี้ ควรรีบพบจักษุแพทย์ทันที
+            * หากพบอาการเหล่านี้ ควรรีบพบจักษุแพทย์เพื่อตรวจวินิจฉัยและรักษาอย่างเหมาะสม
           </p>
         </CardContent>
       </Card>
 
-      {/* สถิติ */}
+      {/* ข้อมูลสถิติ */}
       <Card className="shadow-md transition-all hover:shadow-lg border-2 hover:border-primary">
         <CardHeader className="flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-primary" />
@@ -125,7 +85,7 @@ export function EyeRiskAndStatsWithRefs() {
               rel="noopener noreferrer"
               className="text-primary hover:underline"
             >
-              National Eye Institute – Age-related Macular Degeneration (AMD)
+              American Academy of Ophthalmology – Cataracts
             </a>
             <br />
             -{" "}
@@ -135,7 +95,17 @@ export function EyeRiskAndStatsWithRefs() {
               rel="noopener noreferrer"
               className="text-primary hover:underline"
             >
-              American Academy of Ophthalmology – Cataracts
+              National Eye Institute – Diabetic Retinopathy
+            </a>
+            <br />
+            -{" "}
+            <a
+              href={references[5]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              National Eye Institute – Pathologic Myopia
             </a>
           </CardDescription>
         </CardContent>
