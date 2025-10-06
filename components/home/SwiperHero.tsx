@@ -12,8 +12,6 @@ const SwiperImg = [
     { img: "/img/1581_right.jpg" },
     { img: "/img/1583_right.jpg" },
     { img: "/img/4589_right.jpg" },
-    { img: "/img/4653_right.jpg" },
-    { img: "/img/4655_right.jpg" },
 ];
 
 export default function SwiperHero() {

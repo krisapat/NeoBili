@@ -26,12 +26,14 @@ export default function Home() {
             'ตรวจสุขภาพตาอย่างง่ายด้วยเทคโนโลยีอัจฉริยะ',
           ]}
         />
-        
+
         <AnimatedText
           text="อัพโหลดรูปภาพดวงตาระบบ AI จะวิเคราะห์และประเมินความเสี่ยงภายในไม่กี่วินาที"
           className="text-xl md:text-2xl text-center text-foreground font-bold mb-2"
         />
-        <SwiperHero />
+        <FadeUpWhenVisible>
+          <SwiperHero />
+        </FadeUpWhenVisible>
         <FadeUpWhenVisible>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 justify-center items-center">
             <LinkButton className="shadow-md duration-300 transition-transform hover:scale-105 hover:shadow-lg text-white" />
@@ -42,34 +44,24 @@ export default function Home() {
 
         </FadeUpWhenVisible>
       </section >
-      <section className="w-full min-h-screen flex flex-col justify-center items-center p-4 space-y-4">
-        <AnimatedText
-          text="โรคที่สามารถทดสอบได้"
-          className="text-4xl md:text-6xl text-center text-primary font-bold mb-1"
-        />
-        <FadeUpWhenVisible>
-          <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-            <ul className="list-disc pl-5 space-y-2 dark:text-gray-100 text-gray-600">
-              <li>สายตาปกติ (Normal)</li>
-              <li>เบาหวานขึ้นตา (Diabetic Retinopathy)</li>
-              <li>สายตาสั้นทางพยาธิวิทยา (Pathologic Myopia)</li>
-            </ul>
-          </Card>
-        </FadeUpWhenVisible>
-
-        <LinkButton className="shadow-md duration-300 transition-transform hover:scale-105 hover:shadow-lg text-white" />
-      </section>
       <section id="infomation" className="w-full min-h-screen p-4 space-y-4 flex flex-col justify-center items-center">
         <AnimatedText
           text="ข้อมูลเกี่ยวกับโรคต่างๆ"
           className="text-xl md:text-2xl text-center text-foreground font-bold mb-2"
         />
-        <div className="grid md:grid-cols-2 gap-4 mt-4 w-full max-w-5xl">
-          {diseases.map(({ key, title, description }) => (
+        <div className="flex justify-center items-center gap-6 mt-4 w-full max-w-5xl">
+          {diseases.map(({ key, title, description, cause }) => (
             <FadeUpWhenVisible key={key}>
               <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
                 <h2 className="text-xl font-semibold mb-3">{title}</h2>
-                <p className="dark:text-gray-100 text-gray-600 leading-relaxed">{description}</p>
+                <p className="dark:text-gray-100 text-gray-600 leading-relaxed mb-2">
+                  {description}
+                </p>
+                {cause && (
+                  <p className="text-sm text-gray-500 dark:text-gray-300 leading-relaxed">
+                    <span className="font-semibold text-primary">สาเหตุ:</span> {cause}
+                  </p>
+                )}
               </Card>
             </FadeUpWhenVisible>
           ))}

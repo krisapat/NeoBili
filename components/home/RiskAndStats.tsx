@@ -68,13 +68,13 @@ export function EyeRiskAndStatsWithRefs() {
                     className="text-primary hover:underline"
                   >
                     {key === "1" && "WHO – Blindness and Visual Impairment Statistics"}
-                    {key === "4" && "National Eye Institute – Diabetic Retinopathy"}
-                    {key === "6" && "WHO – World Report on Vision (2019)"}
+                    {key === "2" && "National Eye Institute – Age-related Macular Degeneration (AMD)"}
                   </a>
                 </li>
               ))}
             </ul>
           </CardDescription>
+
 
         </CardContent>
       </Card>

@@ -18,7 +18,7 @@ import { classInfo, diseaseDetails } from "@/utils/data";
 import WarningInfo from "@/components/home/WarningInfo";
 
 type Prediction = {
-  class: "N" | "D" | "M";
+  class: "N" | "M";
   confidence: number;
 };
 
@@ -29,14 +29,8 @@ export default function AiPage() {
   const [finalResult, setFinalResult] = useState<Prediction | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // ✅ อาการของแต่ละโรค
+  // ✅ อาการเฉพาะโรค M
   const symptoms = {
-    D: [
-      "ตามัว เห็นจุดดำลอยหรือเงาดำบังบางส่วนของภาพ",
-      "มองเห็นแสงวาบในตา",
-      "เห็นภาพเบลอหรือบิดเบี้ยว",
-      "เป็นเบาหวานและไม่เคยตรวจจอตาใน 6 เดือนที่ผ่านมา",
-    ],
     M: [
       "มองเห็นภาพบิดเบี้ยวหรือเส้นตรงดูคดงอ",
       "เห็นจุดดำหรือจุดบอดตรงกลางภาพ",
@@ -45,20 +39,13 @@ export default function AiPage() {
     ],
   };
 
-  const [checked, setChecked] = useState<{ D: string[]; M: string[] }>({
-    D: [],
-    M: [],
-  });
+  const [checked, setChecked] = useState<{ M: string[] }>({ M: [] });
 
-  // ✅ เมื่อคลิก checkbox
-  const toggleCheck = (disease: "D" | "M", symptom: string) => {
+  const toggleCheck = (symptom: string) => {
     setChecked((prev) => {
-      const exists = prev[disease].includes(symptom);
+      const exists = prev.M.includes(symptom);
       return {
-        ...prev,
-        [disease]: exists
-          ? prev[disease].filter((s) => s !== symptom)
-          : [...prev[disease], symptom],
+        M: exists ? prev.M.filter((s) => s !== symptom) : [...prev.M, symptom],
       };
     });
   };
@@ -83,7 +70,7 @@ export default function AiPage() {
     return true;
   };
 
-    const handlePredict = async () => {
+  const handlePredict = async () => {
     if (!validateForm()) return;
 
     setLoading(true);
@@ -96,40 +83,36 @@ export default function AiPage() {
         return;
       }
 
-      const score: Record<"N" | "D" | "M", number> = { N: 0, D: 0, M: 0 };
-      preds.forEach((p) => (score[p.class] = p.confidence));
+      // ✅ ใช้เฉพาะ N และ M
+      const score: Record<"N" | "M", number> = { N: 0, M: 0 };
+      preds.forEach((p) => {
+        if (p.class in score) score[p.class] = p.confidence;
+      });
 
       const age = parseInt(form.age);
       const gender = form.gender;
 
-      // ✅ เพิ่มเกณฑ์คะแนนจากเพศ/อายุ
-      if (age > 40) score.D += 0.15;
+      // ✅ ปรับเกณฑ์ตามอายุและเพศ
       if (age < 25) score.N += 0.1;
       if (gender === "male") score.M += 0.05;
-      if (gender === "female") score.D += 0.05;
 
-      // ✅ เพิ่มเกณฑ์จากอาการ
-      if (checked.D.length >= 2) score.D += 0.2;
-      else if (checked.D.length === 1) score.D += 0.1;
-
+      // ✅ เพิ่มคะแนนจากอาการ
       if (checked.M.length >= 2) score.M += 0.2;
       else if (checked.M.length === 1) score.M += 0.1;
 
-      // ✅ เพิ่มเกณฑ์สำหรับ “ปกติ (N)”
-      const totalSymptoms = checked.D.length + checked.M.length;
-      if (totalSymptoms === 0) score.N += 0.25;  // ไม่มีอาการเลย → เสริมคะแนน N
-      else if (totalSymptoms === 1) score.N += 0.1; // มีนิดเดียว
-      if (score.N > 0.6 && score.N > score.D && score.N > score.M) {
-        score.N += 0.1; // ถ้า AI เองมั่นใจว่า N อยู่แล้ว เสริมอีกนิด
-      }
+      // ✅ ปรับสำหรับ “ปกติ (N)”
+      const totalSymptoms = checked.M.length;
+      if (totalSymptoms === 0) score.N += 0.25;
+      else if (totalSymptoms === 1) score.N += 0.1;
 
-      // จำกัดไม่ให้เกิน 1.0
+      // จำกัดไม่ให้เกิน 1
       (Object.keys(score) as (keyof typeof score)[]).forEach(
         (k) => (score[k] = Math.min(score[k], 1))
       );
 
-      const finalClass = (Object.keys(score) as ("N" | "D" | "M")[]).reduce((a, b) =>
-        score[a] > score[b] ? a : b
+      // ✅ หาคลาสสุดท้าย
+      const finalClass = (Object.keys(score) as ("N" | "M")[]).reduce(
+        (a, b) => (score[a] > score[b] ? a : b)
       );
 
       setFinalResult({ class: finalClass, confidence: score[finalClass] });
@@ -157,7 +140,7 @@ export default function AiPage() {
             <h3 className="font-semibold text-primary mb-3">ข้อมูลผู้ใช้</h3>
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
-                <label className="block text-sm  mb-1">เพศ</label>
+                <label className="block text-sm mb-1">เพศ</label>
                 <Select
                   value={form.gender}
                   onValueChange={(v) => setForm({ ...form, gender: v })}
@@ -172,7 +155,7 @@ export default function AiPage() {
                 </Select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm  mb-1">อายุ</label>
+                <label className="block text-sm mb-1">อายุ</label>
                 <Input
                   type="number"
                   placeholder="กรอกอายุ"
@@ -183,36 +166,16 @@ export default function AiPage() {
             </div>
           </div>
 
-          {/*  เช็คอาการ */}
+          {/* เช็คอาการ */}
           <div className="p-4 rounded-xl border border-gray-200">
             <h3 className="font-semibold text-primary mb-2">
               เช็คอาการเบื้องต้น
             </h3>
 
-            {/* โรคเบาหวานขึ้นตา */}
-            <div className="mb-4">
-              <p className="font-semibold text-primary mb-2">
-                 โรคเบาหวานขึ้นตา (D)
-              </p>
-              <ul className="space-y-2">
-                {symptoms.D.map((s, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <input
-                      type="checkbox"
-                      checked={checked.D.includes(s)}
-                      onChange={() => toggleCheck("D", s)}
-                      className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-400"
-                    />
-                    <span className="text-sm leading-relaxed">{s}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             {/* โรคสายตาสั้นทางพยาธิวิทยา */}
             <div>
               <p className="font-semibold text-primary mb-2">
-                 โรคสายตาสั้นทางพยาธิวิทยา (M)
+                โรคสายตาสั้นทางพยาธิวิทยา (M)
               </p>
               <ul className="space-y-2">
                 {symptoms.M.map((s, i) => (
@@ -220,10 +183,10 @@ export default function AiPage() {
                     <input
                       type="checkbox"
                       checked={checked.M.includes(s)}
-                      onChange={() => toggleCheck("M", s)}
+                      onChange={() => toggleCheck(s)}
                       className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-400"
                     />
-                    <span className="text-sm  leading-relaxed">{s}</span>
+                    <span className="text-sm leading-relaxed">{s}</span>
                   </li>
                 ))}
               </ul>
@@ -247,7 +210,6 @@ export default function AiPage() {
             {loading ? "กำลังประมวลผล..." : "Predict"}
           </Button>
 
-          {/* Preview */}
           {preview && (
             <img
               src={preview}
@@ -256,14 +218,14 @@ export default function AiPage() {
             />
           )}
 
-          {/*  ผลลัพธ์สุดท้าย */}
+          {/* ผลลัพธ์ */}
           {finalResult && (
-            <div className="mt-6 bg border border-blue-100 rounded-2xl p-5 shadow-inner">
+            <div className="mt-6 border border-blue-100 rounded-2xl p-5 shadow-inner">
               <h4 className="text-xl font-bold text-primary mb-3 flex items-center gap-2">
                 <HeartPulse className="text-primary" /> ผลวิเคราะห์สุดท้าย
               </h4>
               <p className="text-lg font-semibold text-primary mb-2">
-                 {classInfo[finalResult.class]?.label || finalResult.class}
+                {classInfo[finalResult.class]?.label || finalResult.class}
               </p>
               <p className="text-sm mb-3">
                 ความมั่นใจรวม: {(finalResult.confidence * 100).toFixed(2)}%
@@ -273,9 +235,7 @@ export default function AiPage() {
                   {diseaseDetails[finalResult.class].sections.map((s, idx) => (
                     <div key={idx}>
                       <p className="font-semibold">{s.heading}</p>
-                      <p className="text-sm  leading-relaxed">
-                        {s.content}
-                      </p>
+                      <p className="text-sm leading-relaxed">{s.content}</p>
                     </div>
                   ))}
                 </div>
