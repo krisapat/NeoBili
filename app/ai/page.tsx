@@ -15,7 +15,7 @@ import { predictImage } from "@/actions/actions";
 import { HeartPulse } from "lucide-react";
 import { toast } from "sonner";
 import { classInfo, diseaseDetails } from "@/utils/data";
-import WarningInfo from "@/components/้home/WarningInfo";
+import WarningInfo from "@/components/home/WarningInfo";
 
 type Prediction = {
   class: "N" | "D" | "M";
@@ -146,7 +146,7 @@ export default function AiPage() {
     <div className="min-h-screen flex flex-col items-center py-10 px-4">
       <Card className="w-full max-w-3xl shadow-xl border border-blue-100 rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-center text-3xl font-bold text-blue-700">
+          <CardTitle className="text-center text-3xl font-bold text-primary">
             👁️ Eye Disease AI Classification
           </CardTitle>
         </CardHeader>
@@ -154,10 +154,10 @@ export default function AiPage() {
         <CardContent className="flex flex-col gap-6">
           {/* ฟอร์มเพศ/อายุ */}
           <div className="p-4 rounded-xl border border-blue-100">
-            <h3 className="font-semibold text-blue-700 mb-3">ข้อมูลผู้ใช้</h3>
+            <h3 className="font-semibold text-primary mb-3">ข้อมูลผู้ใช้</h3>
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
-                <label className="block text-sm text-gray-600 mb-1">เพศ</label>
+                <label className="block text-sm  mb-1">เพศ</label>
                 <Select
                   value={form.gender}
                   onValueChange={(v) => setForm({ ...form, gender: v })}
@@ -172,7 +172,7 @@ export default function AiPage() {
                 </Select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm text-gray-600 mb-1">อายุ</label>
+                <label className="block text-sm  mb-1">อายุ</label>
                 <Input
                   type="number"
                   placeholder="กรอกอายุ"
@@ -183,16 +183,16 @@ export default function AiPage() {
             </div>
           </div>
 
-          {/* 🔹 เช็คอาการ */}
+          {/*  เช็คอาการ */}
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="font-semibold text-blue-700 mb-2">
+            <h3 className="font-semibold text-primary mb-2">
               เช็คอาการเบื้องต้น
             </h3>
 
             {/* โรคเบาหวานขึ้นตา */}
             <div className="mb-4">
-              <p className="font-semibold text-gray-800 mb-2">
-                🔹 โรคเบาหวานขึ้นตา (D)
+              <p className="font-semibold text-primary mb-2">
+                 โรคเบาหวานขึ้นตา (D)
               </p>
               <ul className="space-y-2">
                 {symptoms.D.map((s, i) => (
@@ -203,7 +203,7 @@ export default function AiPage() {
                       onChange={() => toggleCheck("D", s)}
                       className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-400"
                     />
-                    <span className="text-sm text-gray-700 leading-relaxed">{s}</span>
+                    <span className="text-sm leading-relaxed">{s}</span>
                   </li>
                 ))}
               </ul>
@@ -211,8 +211,8 @@ export default function AiPage() {
 
             {/* โรคสายตาสั้นทางพยาธิวิทยา */}
             <div>
-              <p className="font-semibold text-gray-800 mb-2">
-                🔹 โรคสายตาสั้นทางพยาธิวิทยา (M)
+              <p className="font-semibold text-primary mb-2">
+                 โรคสายตาสั้นทางพยาธิวิทยา (M)
               </p>
               <ul className="space-y-2">
                 {symptoms.M.map((s, i) => (
@@ -223,7 +223,7 @@ export default function AiPage() {
                       onChange={() => toggleCheck("M", s)}
                       className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-400"
                     />
-                    <span className="text-sm text-gray-700 leading-relaxed">{s}</span>
+                    <span className="text-sm  leading-relaxed">{s}</span>
                   </li>
                 ))}
               </ul>
@@ -241,7 +241,7 @@ export default function AiPage() {
           {/* ปุ่ม Predict */}
           <Button
             onClick={handlePredict}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg py-2 rounded-lg"
+            className="w-full bg-blue-600 hover:bg-primary text-white font-semibold text-lg py-2 rounded-lg"
             disabled={loading}
           >
             {loading ? "กำลังประมวลผล..." : "Predict"}
@@ -256,24 +256,24 @@ export default function AiPage() {
             />
           )}
 
-          {/* 🔹 ผลลัพธ์สุดท้าย */}
+          {/*  ผลลัพธ์สุดท้าย */}
           {finalResult && (
-            <div className="mt-6 bg-blue-50 border border-blue-100 rounded-2xl p-5 shadow-inner">
-              <h4 className="text-xl font-bold text-blue-700 mb-3 flex items-center gap-2">
-                <HeartPulse className="text-blue-600" /> ผลวิเคราะห์สุดท้าย
+            <div className="mt-6 bg border border-blue-100 rounded-2xl p-5 shadow-inner">
+              <h4 className="text-xl font-bold text-primary mb-3 flex items-center gap-2">
+                <HeartPulse className="text-primary" /> ผลวิเคราะห์สุดท้าย
               </h4>
-              <p className="text-lg font-semibold text-gray-800 mb-2">
-                🔹 {classInfo[finalResult.class]?.label || finalResult.class}
+              <p className="text-lg font-semibold text-primary mb-2">
+                 {classInfo[finalResult.class]?.label || finalResult.class}
               </p>
-              <p className="text-sm text-gray-500 mb-3">
+              <p className="text-sm mb-3">
                 ความมั่นใจรวม: {(finalResult.confidence * 100).toFixed(2)}%
               </p>
               {diseaseDetails[finalResult.class] && (
                 <div className="space-y-3">
                   {diseaseDetails[finalResult.class].sections.map((s, idx) => (
                     <div key={idx}>
-                      <p className="font-semibold text-gray-700">{s.heading}</p>
-                      <p className="text-sm text-gray-600 leading-relaxed">
+                      <p className="font-semibold">{s.heading}</p>
+                      <p className="text-sm  leading-relaxed">
                         {s.content}
                       </p>
                     </div>

@@ -25,12 +25,12 @@ export function EyeRiskAndStatsWithRefs() {
           <CardTitle>อาการที่ควรระวัง</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600">
+          <ul className="list-disc pl-5 space-y-2 text-sm dark:text-gray-100 text-gray-600">
             {warningSymptoms.map((symptom, idx) => (
               <li key={idx}>{symptom}</li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-gray-500">
+          <p className="mt-3 text-xs dark:text-gray-100 text-gray-500">
             * หากพบอาการเหล่านี้ ควรรีบพบจักษุแพทย์เพื่อตรวจวินิจฉัยและรักษาอย่างเหมาะสม
           </p>
         </CardContent>
@@ -51,12 +51,12 @@ export function EyeRiskAndStatsWithRefs() {
               </div>
               <Progress value={stat.value} className="h-2" />
               {stat.description && (
-                <p className="text-xs text-gray-500 mt-1">{stat.description}</p>
+                <p className="text-xs dark:text-gray-100 text-gray-500 mt-1">{stat.description}</p>
               )}
             </div>
           ))}
 
-          <CardDescription className="text-sm pt-3 border-t text-gray-500 space-y-1">
+          <CardDescription className="text-sm pt-3 border-t dark:text-gray-100 text-gray-500 space-y-1">
             * ข้อมูลอ้างอิง:
             <ul className="list-disc pl-5 space-y-1">
               {Object.entries(references).map(([key, url]) => (
@@ -69,10 +69,7 @@ export function EyeRiskAndStatsWithRefs() {
                   >
                     {key === "1" && "WHO – Blindness and Visual Impairment Statistics"}
                     {key === "4" && "National Eye Institute – Diabetic Retinopathy"}
-                    {key === "5" && "National Eye Institute – Pathologic Myopia"}
                     {key === "6" && "WHO – World Report on Vision (2019)"}
-                    {key === "7" &&
-                      "NCBI – Global Prevalence of Myopia and High Myopia (Holden et al., 2016)"}
                   </a>
                 </li>
               ))}

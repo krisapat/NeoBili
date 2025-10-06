@@ -76,9 +76,7 @@ export const statistics: StatItem[] = [
 export const references = {
   1: "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
   4: "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/diabetic-retinopathy",
-  5: "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/pathologic-myopia",
   6: "https://www.who.int/publications/i/item/world-report-on-vision",
-  7: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7151465/", // Global Prevalence of Myopia and High Myopia
 };
 
 // 🔹 แผนที่ชื่อโรค + ไอคอน + สี (เหลือเฉพาะ 3 คลาส)

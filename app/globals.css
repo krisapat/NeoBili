@@ -148,3 +148,38 @@
 html {
     scroll-behavior: smooth;
 }
+
+.swiper {
+  width: 200px;
+  height: 200px;
+  position: absolute;
+}
+
+@media (min-width: 640px) {
+  .swiper {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+
+@media (min-width: 1024px) {
+  .swiper {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+.swiper-slide {
+  background-position: center;
+  background-size: cover;
+}
+
+.swiper-pagination-bullet {
+  @apply !bg-primary/95 ;
+}
+
+.swiper-pagination-bullet-active {
+  @apply !bg-primary !w-2.5 !h-2.5;
+}
+

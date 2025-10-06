@@ -3,8 +3,9 @@ import FadeUpWhenVisible from "@/components/animation/FadeUpWhenVisible";
 import TypingHeader from "@/components/animation/TypingHeader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import LinkButton from "@/components/้home/ButtonHome";
-import { EyeRiskAndStatsWithRefs } from "@/components/้home/RiskAndStats";
+import LinkButton from "@/components/home/ButtonHome";
+import { EyeRiskAndStatsWithRefs } from "@/components/home/RiskAndStats";
+import SwiperHero from "@/components/home/SwiperHero";
 import { diseases } from "@/utils/data";
 import Link from "next/link";
 
@@ -25,10 +26,12 @@ export default function Home() {
             'ตรวจสุขภาพตาอย่างง่ายด้วยเทคโนโลยีอัจฉริยะ',
           ]}
         />
+        
         <AnimatedText
           text="อัพโหลดรูปภาพดวงตาระบบ AI จะวิเคราะห์และประเมินความเสี่ยงภายในไม่กี่วินาที"
           className="text-xl md:text-2xl text-center text-foreground font-bold mb-2"
         />
+        <SwiperHero />
         <FadeUpWhenVisible>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 justify-center items-center">
             <LinkButton className="shadow-md duration-300 transition-transform hover:scale-105 hover:shadow-lg text-white" />
@@ -46,7 +49,7 @@ export default function Home() {
         />
         <FadeUpWhenVisible>
           <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
-            <ul className="list-disc pl-5 space-y-2 text-gray-600">
+            <ul className="list-disc pl-5 space-y-2 dark:text-gray-100 text-gray-600">
               <li>สายตาปกติ (Normal)</li>
               <li>เบาหวานขึ้นตา (Diabetic Retinopathy)</li>
               <li>สายตาสั้นทางพยาธิวิทยา (Pathologic Myopia)</li>
@@ -66,7 +69,7 @@ export default function Home() {
             <FadeUpWhenVisible key={key}>
               <Card className="h-full p-8 duration-300 hover:shadow-lg transition-all border-2 hover:border-primary">
                 <h2 className="text-xl font-semibold mb-3">{title}</h2>
-                <p className="text-gray-600 leading-relaxed">{description}</p>
+                <p className="dark:text-gray-100 text-gray-600 leading-relaxed">{description}</p>
               </Card>
             </FadeUpWhenVisible>
           ))}
