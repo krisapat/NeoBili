@@ -83,34 +83,13 @@ export default function AiPage() {
         return;
       }
 
-      // ✅ ใช้เฉพาะ N และ M
+      // ✅ ใช้ผลจาก AI โดยตรง ไม่ปรับเพิ่ม/ลดคะแนน
       const score: Record<"N" | "M", number> = { N: 0, M: 0 };
       preds.forEach((p) => {
         if (p.class in score) score[p.class] = p.confidence;
       });
 
-      const age = parseInt(form.age);
-      const gender = form.gender;
-
-      // ✅ ปรับเกณฑ์ตามอายุและเพศ
-      if (age < 25) score.N += 0.1;
-      if (gender === "male") score.M += 0.05;
-
-      // ✅ เพิ่มคะแนนจากอาการ
-      if (checked.M.length >= 2) score.M += 0.2;
-      else if (checked.M.length === 1) score.M += 0.1;
-
-      // ✅ ปรับสำหรับ “ปกติ (N)”
-      const totalSymptoms = checked.M.length;
-      if (totalSymptoms === 0) score.N += 0.25;
-      else if (totalSymptoms === 1) score.N += 0.1;
-
-      // จำกัดไม่ให้เกิน 1
-      (Object.keys(score) as (keyof typeof score)[]).forEach(
-        (k) => (score[k] = Math.min(score[k], 1))
-      );
-
-      // ✅ หาคลาสสุดท้าย
+      // ✅ หาคลาสสุดท้ายจากคะแนน AI โดยตรง
       const finalClass = (Object.keys(score) as ("N" | "M")[]).reduce(
         (a, b) => (score[a] > score[b] ? a : b)
       );
@@ -124,6 +103,7 @@ export default function AiPage() {
       setLoading(false);
     }
   };
+
 
   return (
     <div className="min-h-screen flex flex-col items-center py-10 px-4">
